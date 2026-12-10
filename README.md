@@ -25,4 +25,4 @@ The Today tab places the daily briefing, current dashboard, prior-day recap, qui
 
 ## License
 
-No license has been added. Add a license before reusing or redistributing this repository under explicit terms.
+This repository is licensed under the MIT License. See [`LICENSE`](LICENSE) for the full license text.
