@@ -1,0 +1,73 @@
+---
+name: health-goal-tracker
+description: Build or adapt a personal health-goal tracker with Today, Training, Medical, and Emotion Practice tabs, daily check-ins, briefings, and privacy-safe templates. Use when planning, implementing, or modifying a health-goal tracking app or dashboard.
+---
+
+# Health goal tracker
+
+Build an adaptable health-goal tracker using the product structure below. Treat all health information as sensitive. Start with empty user-owned data and generic field templates. Never infer or reuse another person's health data, source code, database rows, names, locations, clinician details, or real measurements.
+
+## Start with the user's context
+
+1. Confirm the requested platform and persistence approach from the task. Use the project's established stack when one exists.
+2. Preserve the four primary tabs in this order: **Today**, **Training**, **Medical**, **Emotion Practice**.
+3. Use the schemas and operations in [`references/schema.md`](references/schema.md) and [`references/actions.md`](references/actions.md).
+4. Store dates as calendar dates and interpret week boundaries as Monday. For the reference design, use `Asia/Hong_Kong` as the default timezone, while making it configurable for the user's own locale.
+5. Ask for only the information needed to build the application. Do not require health details to create a functional template.
+
+## Build the Today tab
+
+Keep the sections in this order:
+
+1. Daily briefing.
+2. Today dashboard.
+3. Yesterday recap.
+4. Quick check-in.
+5. Goals list.
+6. Recent check-ins, newest first, capped at 12 records.
+
+Use the dashboard to show today's relevant goals and progress without inventing readings. The recap should show the previous local calendar day. Offer quick check-in controls that make it easy to log or revise a goal's daily value. Clearly distinguish missing values from zero.
+
+Render a briefing recommendation as separate bullet lines. Show recovery tiles only for fields that are present. The recovery signals include time in bed, sleep duration, sleep quality, resting heart rate, and HRV. Put the HRV trend beside the recovery note. Present weather condition, temperature range, rain chance, and suitability status together. Show an indoor alternative only when conditions are marked unsuitable.
+
+## Build the Training tab
+
+Show weekly progress for strength sessions and Zone 2 runs as progress bars, with one marker per day from Monday through Sunday. Do not populate measured progress until the user supplies data.
+
+Provide a static four-session plan in this order:
+
+1. Push: chest, shoulders, and triceps.
+2. Legs: quadriceps, glutes, and hamstrings.
+3. Pull: back and biceps.
+4. Full-body weak points: upper chest, lats, and shoulders.
+
+Each session has three must-do compound movements planned for roughly 30 minutes, followed by four optional movements planned for roughly 30 minutes. Let users substitute generic movements or equipment alternatives. Label the compounds as the highest-value work and encourage finishing them before leaving. Optional work is only for available time. Describe progressive loading as adding weight every one to two weeks when appropriate, with safe form. Remind users to breathe continuously and not hold their breath. Do not prescribe a plan as medical advice.
+
+## Build the Medical tab
+
+Use a display-only pattern with a checkup banner, completion status, and next-follow-up field. Include a one-page summary dialog with sections for history, year-to-year comparison, questions for a clinician, and notes. Add a newest-first expandable condition timeline, checkup cards, a comparison card, findings with status chips, and a clinician-question list.
+
+Use empty templates and user-entered fields only. Do not invent a condition history, test result, measurement, clinician, appointment, finding, or question. Clearly state: **“This tab is for information display only, not diagnosis.”** Keep ranges, if shown in setup guidance, explicitly labelled as synthetic examples rather than defaults.
+
+## Build Emotion Practice
+
+Include one starter practice card and eight additional practice cards. Each card has a situation, a practice, and an optional verbatim script. Use neutral fictional situations and scripts. Users may edit or remove all example language.
+
+Include seven cards based on Nonviolent Communication concepts attributed to Marshall Rosenberg: four-element formulas for expressing and empathising; four distinctions; jackal-language rewrite; listening blocks; four steps for anger; moving from “must” to “choose”; and three elements of gratitude. Phrase these as learning prompts, not therapy or crisis support.
+
+## Apply the methodology notes
+
+- For a morning sync, treat the first fetch of a night's sleep data as the reference. A later revision can understate the total. Preserve provenance and fetch time when integrations support them.
+- Assess recovery using the median HRV measured during a strict sleep window together with resting heart rate, sleep, and subjective state. Do not judge recovery from daily-average HRV alone.
+- Set daily targets from the user's stated body-composition goals, then adjust them based on a two-to-three-week weight trend. Do not apply example targets as defaults or claim they are medically appropriate.
+- Any numbers used in mockups must be clearly marked as synthetic examples. Prefer placeholders such as `{{target}}` and blank states.
+
+## Protect privacy and health safety
+
+Keep personal data local or in the storage destination the user chooses. Minimize collection, provide edit/delete controls, and avoid putting health details in analytics, URLs, logs, public examples, or repository fixtures. Do not commit secrets or user records. Do not copy an existing live app's source or database.
+
+Keep Medical content informational. Do not diagnose, recommend treatment, or replace a clinician. For urgent symptoms, direct the user to local emergency services or qualified care rather than relying on the tracker.
+
+## Validate before delivery
+
+Check the tab order and Today section order. Test per-goal, per-date check-in upserts and zero-value deletion. Confirm that goal deletion also removes its check-ins. Verify Monday week starts, timezone behavior, empty-state rendering, the 12-record recent-check-in cap, and conditional briefing tiles. Inspect generated files, fixtures, screenshots, seeds, and repository history for personal identifiers and real health values before publishing.
