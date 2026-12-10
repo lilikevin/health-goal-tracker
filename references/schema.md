@@ -97,7 +97,7 @@ All figures below are **synthetic test fixtures**, not health recommendations. I
 
 ## Preferences and derived data
 
-Keep timezone configurable; `Asia/Hong_Kong` is the reference design default. Weeks start Monday. Compute dashboard and recap summaries from the selected user's records instead of persisting personal measurements in code. If connected sleep data is synced, record source and first-fetch provenance where available.
+Keep timezone configurable; `Asia/Hong_Kong` is the reference design default. Weeks start Monday. Compute dashboard and recap summaries from the selected user's records instead of persisting personal measurements in code. If connected sleep data is synced, record source, first-fetch provenance, and sleep-fragment provenance where available.
 
 ## Illustrative values
 

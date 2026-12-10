@@ -57,7 +57,8 @@ Include seven cards based on Nonviolent Communication concepts attributed to Mar
 
 ## Apply the methodology notes
 
-- For a morning sync, treat the first fetch of a night's sleep data as the reference. A later revision can understate the total. Preserve provenance and fetch time when integrations support them.
+- For a morning sync, treat the first fetch of a night’s sleep data as the reference; cross-check it against sleep stage fragments (core + deep + REM samples) when fragment data is available — if the first-fetch asleep time matches the fragment sum within about 2 minutes, confirm it as final; if the fragment data itself later updates, update the recorded values to follow the fragments; a session-record revision alone (start time moving later, quality score dropping) is NOT a fragment update and must never overwrite the confirmed value; if no fragment data is available, the first fetch remains the reference. Preserve provenance and fetch time when integrations support them.
+- The Health app’s merged sleep numbers are the ultimate reference; if the Health app shows a different number from the first fetch, use the app’s number.
 - Assess recovery using the median HRV measured during a strict sleep window together with resting heart rate, sleep, and subjective state. Do not judge recovery from daily-average HRV alone.
 - Set daily targets from the user's stated body-composition goals, then adjust them based on a two-to-three-week weight trend. Do not apply example targets as defaults or claim they are medically appropriate.
 - Any numbers used in mockups must be clearly marked as synthetic examples. Prefer placeholders such as `{{target}}` and blank states.
