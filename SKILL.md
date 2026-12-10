@@ -9,7 +9,7 @@ Build an adaptable health-goal tracker using the product structure below. Treat 
 
 ## Start with the user's context
 
-1. Confirm the requested platform and persistence approach from the task. Use the project's established stack when one exists.
+1. Use single-user, local-only storage as the default: one profile, no account, no remote sync. State this boundary in the app. If the user asks for multiple users or remote storage, implement the isolation requirements in [`references/schema.md`](references/schema.md) and [`references/actions.md`](references/actions.md).
 2. Preserve the four primary tabs in this order: **Today**, **Training**, **Medical**, **Emotion Practice**.
 3. Use the schemas and operations in [`references/schema.md`](references/schema.md) and [`references/actions.md`](references/actions.md).
 4. Store dates as calendar dates and interpret week boundaries as Monday. For the reference design, use `Asia/Hong_Kong` as the default timezone, while making it configurable for the user's own locale.
@@ -26,7 +26,7 @@ Keep the sections in this order:
 5. Goals list.
 6. Recent check-ins, newest first, capped at 12 records.
 
-Use the dashboard to show today's relevant goals and progress without inventing readings. The recap should show the previous local calendar day. Offer quick check-in controls that make it easy to log or revise a goal's daily value. Clearly distinguish missing values from zero.
+Use the dashboard to show today's relevant goals and progress without inventing readings. The recap should show the previous local calendar day. Offer quick check-in controls that make it easy to log or revise a goal's daily value. Treat a check-in value of `0` as a real recorded value; it is not a delete command. Use the explicit `deleteCheckin` operation to remove an entry. Apply the progress rules and acceptance cases in [`references/schema.md`](references/schema.md).
 
 Render a briefing recommendation as separate bullet lines. Show recovery tiles only for fields that are present. The recovery signals include time in bed, sleep duration, sleep quality, resting heart rate, and HRV. Put the HRV trend beside the recovery note. Present weather condition, temperature range, rain chance, and suitability status together. Show an indoor alternative only when conditions are marked unsuitable.
 
@@ -64,10 +64,10 @@ Include seven cards based on Nonviolent Communication concepts attributed to Mar
 
 ## Protect privacy and health safety
 
-Keep personal data local or in the storage destination the user chooses. Minimize collection, provide edit/delete controls, and avoid putting health details in analytics, URLs, logs, public examples, or repository fixtures. Do not commit secrets or user records. Do not copy an existing live app's source or database.
+Keep personal data local in the default mode or in the storage destination the user chooses. Minimize collection, provide edit/delete controls, and avoid putting health details in analytics, URLs, logs, public examples, or repository fixtures. Do not commit secrets or user records. Do not copy an existing live app's source or database. Local-only means records stay on the device/profile and are not synced; shared-device access and device backups remain the user's responsibility.
 
 Keep Medical content informational. Do not diagnose, recommend treatment, or replace a clinician. For urgent symptoms, direct the user to local emergency services or qualified care rather than relying on the tracker.
 
 ## Validate before delivery
 
-Check the tab order and Today section order. Test per-goal, per-date check-in upserts and zero-value deletion. Confirm that goal deletion also removes its check-ins. Verify Monday week starts, timezone behavior, empty-state rendering, the 12-record recent-check-in cap, and conditional briefing tiles. Inspect generated files, fixtures, screenshots, seeds, and repository history for personal identifiers and real health values before publishing.
+Check the tab order and Today section order. Run every progress acceptance case in [`references/schema.md`](references/schema.md), including zero as a stored value and explicit deletion. Confirm that goal deletion also removes its check-ins. Verify Monday week starts, timezone behavior, empty-state rendering, the 12-record recent-check-in cap, and conditional briefing tiles. If multi-user or remote storage is enabled, test cross-user read, write, update, and delete isolation. Inspect generated files, fixtures, screenshots, seeds, and repository history for personal identifiers and real health values before publishing.

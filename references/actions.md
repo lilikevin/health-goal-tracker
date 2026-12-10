@@ -1,6 +1,6 @@
 # Action reference
 
-Expose these seven logical operations. Adapt names to the application's API conventions while retaining the behavior and authorization checks.
+Expose these eight logical operations. Adapt names to the application's API conventions while retaining the behavior and authorization checks.
 
 ## `getDashboard`
 
@@ -24,7 +24,11 @@ Delete the goal and all associated check-ins in one transaction or with a config
 
 ## `logCheckin`
 
-Accept `goal_id`, local `date`, and numeric `value`. Upsert by `(goal_id, date)` so repeated submissions revise the same daily entry. A value of `0` deletes that entry. Validate ownership, goal existence, date format, and numeric finiteness. Do not silently convert missing input to zero.
+Accept `goal_id`, local `date`, and a finite non-negative numeric `value`. Upsert by `(goal_id, date)` so repeated submissions revise the same daily entry. A value of `0` is a real recorded value and must be stored. Reject missing values rather than converting them to zero. To remove a record, call `deleteCheckin`.
+
+## `deleteCheckin`
+
+Accept `goal_id` and local `date`; delete the matching check-in for that goal and date. Return an explicit success or not-found result. Apply user ownership checks before deletion. This is the only operation for deleting an individual check-in.
 
 ## `setDailyBriefing`
 
@@ -32,4 +36,4 @@ Accept a local `date` and any subset of the 16 optional briefing fields. Upsert 
 
 ## Shared behavior
 
-Authorize every operation for the current user. Never expose another user's records. Keep date interpretation consistent across the API, database, and UI. Make repeated calls safe where practical, and return actionable validation errors without including sensitive values in logs.
+The default deployment is single-user and local-only, with one profile and no remote sync. If multi-user or remote storage is enabled, authorize every operation from the authenticated server-side identity and scope every read, insert, update, and delete to that owner. Never trust a client-supplied owner identifier or expose another user's records. Keep date interpretation consistent across the API, database, and UI. Make repeated calls safe where practical, and return actionable validation errors without including sensitive values in logs.

@@ -6,7 +6,7 @@ A reusable skill for building a personal health-goal tracker with four tabs: Tod
 
 - [`SKILL.md`](SKILL.md): build workflow, tab requirements, display patterns, methodology, and safety guidance.
 - [`references/schema.md`](references/schema.md): goal, check-in, briefing, and medical display-template schemas.
-- [`references/actions.md`](references/actions.md): behavior for the seven core operations.
+- [`references/actions.md`](references/actions.md): behavior for the eight core operations.
 - [`README.zh-TW.md`](README.zh-TW.md): Traditional Chinese introduction.
 
 ## Use the skill
