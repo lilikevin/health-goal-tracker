@@ -8,6 +8,7 @@ A reusable skill for building a personal health-goal tracker with four tabs: Tod
 - [`references/schema.md`](references/schema.md): goal, check-in, briefing, and medical display-template schemas.
 - [`references/actions.md`](references/actions.md): behavior for the eight core operations.
 - [`README.zh-TW.md`](README.zh-TW.md): Traditional Chinese introduction.
+- [`demo/`](demo/): a self-contained Traditional Chinese interactive web demo.
 
 ## Use the skill
 
@@ -22,6 +23,10 @@ Keep health records private, minimize collection, and do not commit user data, e
 ## Design outline
 
 The Today tab places the daily briefing, current dashboard, prior-day recap, quick check-in, goals, and latest 12 check-ins in that order. Training provides weekly activity views and an editable four-session plan. Medical provides user-owned display templates. Emotion Practice combines fictional practice prompts with Nonviolent Communication learning cards.
+
+## Interactive demo
+
+The [`demo/`](demo/) folder contains the standalone HTML, CSS, and JavaScript for a Traditional Chinese example. Open `demo/index.html` in a browser or serve the folder with a static HTTP server. Its sample data is synthetic, and user-entered records stay in browser local storage.
 
 ## License
 

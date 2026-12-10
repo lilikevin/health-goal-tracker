@@ -8,6 +8,7 @@
 - [`references/schema.md`](references/schema.md)：目標、簽到、每日簡報及醫療資訊範本的資料結構。
 - [`references/actions.md`](references/actions.md)：七項核心操作的行為規格。
 - [`README.md`](README.md)：English README。
+- [`demo/`](demo/)：繁體中文互動示範網頁原始檔。
 
 ## 使用方式
 
@@ -22,6 +23,10 @@
 ## 設計概要
 
 「Today」分頁依序呈現每日簡報、今日儀表板、昨日回顧、快速簽到、目標清單，以及最新 12 筆簽到。「Training」提供每週活動檢視與可調整的四次訓練安排。「Medical」提供由使用者管理的資訊範本。「Emotion Practice」結合虛構情境練習與非暴力溝通學習卡。
+
+## 互動示範網頁
+
+[`demo/`](demo/) 資料夾包含可獨立執行的 HTML、CSS 與 JavaScript。可在瀏覽器開啟 `demo/index.html`，或使用靜態 HTTP 伺服器提供該資料夾。範例資料為合成資料，使用者輸入的記錄只保存在瀏覽器本機儲存空間。
 
 ## 授權
 

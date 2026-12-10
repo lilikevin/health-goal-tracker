@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ef">
+  <meta name="description" content="單人本機健康目標追蹤示範。資料留在目前瀏覽器，不同步；Medical 僅供資訊顯示，不用於診斷。">
+  <title>慢慢來｜健康目標追蹤示範</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主要導覽">
+      <a class="brand" href="#today" aria-label="慢慢來首頁">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39s-15-8.5-15-20a8.5 8.5 0 0 1 15-5.5A8.5 8.5 0 0 1 39 19c0 11.5-15 20-15 20Z"/><path d="M16 25h5l3-7 4 13 3-6h4"/></svg></span>
+        <span><strong>慢慢來</strong><small>HEALTH, IN YOUR RHYTHM</small></span>
+      </a>
+      <div class="nav-caption">工作空間</div>
+      <nav class="tab-nav" role="tablist" aria-label="追蹤分頁">
+        <button class="nav-item active" role="tab" id="tab-today" aria-controls="panel-today" aria-selected="true" data-tab="today"><span class="nav-icon">◷</span><span>Today</span><span class="nav-count" id="today-nav-count">0</span></button>
+        <button class="nav-item" role="tab" id="tab-training" aria-controls="panel-training" aria-selected="false" data-tab="training" tabindex="-1"><span class="nav-icon">↗</span><span>Training</span></button>
+        <button class="nav-item" role="tab" id="tab-medical" aria-controls="panel-medical" aria-selected="false" data-tab="medical" tabindex="-1"><span class="nav-icon">＋</span><span>Medical</span><span class="nav-dot" aria-hidden="true"></span></button>
+        <button class="nav-item" role="tab" id="tab-emotion" aria-controls="panel-emotion" aria-selected="false" data-tab="emotion" tabindex="-1"><span class="nav-icon">◎</span><span>Emotion Practice</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="privacy-card">
+        <span class="privacy-lock" aria-hidden="true">⌑</span>
+        <div><strong>只留在這台裝置</strong><p>本機儲存 · 不登入 · 不同步</p></div>
+        <button class="icon-button" id="privacy-open" aria-label="查看資料與隱私說明" title="資料與隱私">↗</button>
+      </div>
+      <div class="sidebar-foot">一個更懂自己的小練習</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="crumb"><span class="crumb-mark"></span> HEALTH GOAL TRACKER <span class="crumb-sep">/</span> DEMO</div>
+        <div class="top-actions">
+          <span class="local-badge"><span class="status-dot"></span>本機模式</span>
+          <button class="button button-quiet button-small" id="load-demo"><span aria-hidden="true">✳</span> 載入合成範例</button>
+          <button class="avatar-button" id="privacy-open-top" aria-label="資料與隱私設定">?</button>
+        </div>
+      </header>
+
+      <section class="view-panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+        <div class="page-heading">
+          <div><div class="eyebrow" id="today-date">今天</div><h1>把今天的節奏，<em>慢慢找回來。</em></h1><p class="page-subtitle">不必一次做到很多，先看見自己正在做的事。</p></div>
+          <button class="button button-primary" data-action="create-goal"><span class="plus">＋</span> 新增目標</button>
+        </div>
+        <div class="demo-notice" id="demo-notice" hidden><span class="notice-icon">✳</span><span><strong>合成示範資料已載入</strong><small>範例資料僅供操作展示；清除範例不會移除你後續新增的資料。</small></span><button class="text-button" id="clear-demo-inline">清除範例</button></div>
+
+        <section class="content-section briefing-section" aria-labelledby="briefing-heading">
+          <div class="section-head"><div><div class="section-kicker">01 / START HERE</div><h2 id="briefing-heading">每日簡報</h2></div><button class="button button-outline button-small" id="edit-briefing">編輯簡報 <span aria-hidden="true">↗</span></button></div>
+          <div class="briefing-card" id="briefing-content" aria-live="polite"></div><details class="method-notes"><summary>方法說明（無資料串接）</summary><p>若日後串接睡眠來源，以該夜首次擷取作為參考；後續修訂可能低估總量。恢復狀態應一起看嚴格睡眠時段的 HRV 中位數、靜息心率、睡眠和主觀感受，不只看每日平均 HRV。</p></details>
+        </section>
+
+        <section class="content-section" aria-labelledby="dashboard-heading">
+          <div class="section-head"><div><div class="section-kicker">02 / YOUR DAY</div><h2 id="dashboard-heading">今日儀表板</h2></div><span class="date-chip" id="dashboard-date"></span></div>
+          <div class="dashboard-grid" id="dashboard-content"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="recap-heading">
+          <div class="section-head"><div><div class="section-kicker">03 / A LOOK BACK</div><h2 id="recap-heading">昨日回顧</h2></div><span class="muted-note" id="yesterday-label"></span></div>
+          <div class="recap-card" id="recap-content"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="checkin-heading">
+          <div class="section-head"><div><div class="section-kicker">04 / QUICK LOG</div><h2 id="checkin-heading">快速簽到</h2></div><span class="pill pill-soft">輸入 0 會記錄為零</span></div>
+          <form class="quick-log-card" id="quick-log-form">
+            <label class="field"><span>選擇目標</span><select id="checkin-goal" required><option value="">先建立一個目標</option></select></label>
+            <label class="field value-field"><span>今天的數值</span><div class="input-unit"><input id="checkin-value" type="number" min="0" step="any" placeholder="輸入數值" required><span id="checkin-unit">單位</span></div></label>
+            <button class="button button-primary" type="submit" id="checkin-submit">記下來 <span aria-hidden="true">↗</span></button>
+            <p class="form-hint">零值會保留為一筆記錄；要移除簽到，請到下方最近記錄按「刪除」。</p>
+          </form>
+        </section>
+
+        <section class="content-section" aria-labelledby="goals-heading">
+          <div class="section-head"><div><div class="section-kicker">05 / WHAT MATTERS</div><h2 id="goals-heading">目標清單</h2></div><button class="text-button" data-action="create-goal">＋ 新增目標</button></div>
+          <div class="goal-list" id="goals-content"></div>
+        </section>
+
+        <section class="content-section last-section" aria-labelledby="recent-heading">
+          <div class="section-head"><div><div class="section-kicker">06 / RECENT NOTES</div><h2 id="recent-heading">最近簽到</h2></div><span class="muted-note">顯示最新 12 筆</span></div>
+          <div class="recent-list" id="recent-content"></div>
+        </section>
+      </section>
+
+      <section class="view-panel" id="panel-training" role="tabpanel" aria-labelledby="tab-training" hidden>
+        <div class="page-heading"><div><div class="eyebrow">每週節奏 · 週一開始</div><h1>Training <em>讓身體陪你前進。</em></h1><p class="page-subtitle">按自己的狀態調整；計畫是參考，不是考核。</p></div><span class="pill pill-sample">目標數為合成範例，可調整</span></div>
+        <section class="content-section"><div class="section-head"><div><div class="section-kicker">WEEKLY MOVEMENT</div><h2>本週進度</h2></div><span class="date-chip" id="training-week"></span></div><div class="training-stats" id="training-progress"></div><div class="training-log-actions"><button class="button button-outline" data-training-log="strength">＋ 記一堂力量訓練</button><button class="button button-outline" data-training-log="zone2">＋ 記一堂 Zone 2</button></div><p class="microcopy">點擊按鈕會記錄今天一堂訓練。你可以在本機資料中清除記錄。</p></section>
+        <section class="content-section"><div class="section-head"><div><div class="section-kicker">A FLEXIBLE FOUR-SESSION PLAN</div><h2>四次訓練安排</h2></div><span class="muted-note">動作可換成合適的替代方式</span></div><div class="training-plan" id="training-plan"></div><div class="training-guidance"><span class="guidance-icon">↗</span><p><strong>先完成最有價值的部分。</strong>離開前先完成三個主要複合動作；時間允許再選做其餘動作。動作保持穩定，持續呼吸，不要憋氣；動作穩定且狀態合適時，約每 1–2 週再考慮加重。</p></div></section>
+      </section>
+
+      <section class="view-panel" id="panel-medical" role="tabpanel" aria-labelledby="tab-medical" hidden>
+        <div class="page-heading"><div><div class="eyebrow">PERSONAL INFORMATION · DISPLAY ONLY</div><h1>Medical <em>你的資訊，由你整理。</em></h1><p class="page-subtitle">空白欄位等你自行填寫；這裡不會解讀或判斷健康狀況。</p></div><button class="button button-outline" id="open-summary">開啟一頁摘要 <span aria-hidden="true">↗</span></button></div>
+        <div class="medical-disclaimer"><span class="disclaimer-icon">i</span><div><strong>僅供資訊顯示，不用於診斷。</strong><p>請以合格醫療人員的說明為準。本頁範本不預填病史、檢查結果或個人測量值。</p></div></div>
+        <section class="content-section"><div class="section-head"><div><div class="section-kicker">FOLLOW-UP</div><h2>檢查與追蹤</h2></div><button class="button button-outline button-small" data-medical-add="checkup">＋ 新增檢查卡</button></div><div class="checkup-banner" id="checkup-banner"></div><div id="checkup-list"></div></section>
+        <section class="content-section"><div class="section-head"><div><div class="section-kicker">IN YOUR OWN WORDS</div><h2>狀況時間軸</h2></div><button class="text-button" data-medical-add="timeline">＋ 新增事件</button></div><div id="timeline-list"></div></section>
+        <section class="content-section"><div class="section-head"><div><div class="section-kicker">YEAR-TO-YEAR</div><h2>年度比較</h2></div></div><div id="comparison-list"></div></section>
+        <section class="content-section"><div class="section-head"><div><div class="section-kicker">FOLLOW-UP NOTES</div><h2>發現與待問問題</h2></div></div><div class="medical-columns"><div><div class="medical-column-head"><h3>發現</h3><button class="text-button" data-medical-add="finding">＋ 新增</button></div><div id="finding-list"></div></div><div><div class="medical-column-head"><h3>想詢問的問題</h3><button class="text-button" data-medical-add="question">＋ 新增</button></div><div id="question-list"></div></div></div></section>
+      </section>
+
+      <section class="view-panel" id="panel-emotion" role="tabpanel" aria-labelledby="tab-emotion" hidden>
+        <div class="page-heading"><div><div class="eyebrow">PAUSE · NOTICE · CHOOSE</div><h1>Emotion Practice <em>先留一點空間給感受。</em></h1><p class="page-subtitle">以下是中性虛構情境，可依自己的需要改寫或略過。</p></div><span class="pill pill-lavender">自我練習，不取代專業支持</span></div>
+        <section class="content-section"><div class="section-head"><div><div class="section-kicker">SMALL MOMENTS</div><h2>練習卡</h2></div><span class="muted-note">一張起始卡與八張延伸卡</span></div><div class="practice-grid" id="practice-grid"></div></section>
+        <section class="content-section last-section"><div class="section-head"><div><div class="section-kicker">NONVIOLENT COMMUNICATION</div><h2>非暴力溝通練習</h2><p class="section-description">依 Marshall Rosenberg 的概念設計為學習提示。</p></div></div><div class="nvc-grid" id="nvc-grid"></div></section>
+      </section>
+      <footer class="page-footer"><span>慢慢來 · 健康目標追蹤示範</span><span>資料只存在此瀏覽器 · <a href="#privacy" id="privacy-open-footer">資料與隱私</a></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="app-dialog" id="goal-dialog"><form id="goal-form" method="dialog"><div class="dialog-head"><div><div class="section-kicker">GOAL EDITOR</div><h2 id="goal-dialog-title">新增目標</h2></div><button class="icon-button dialog-close" type="button" data-close="goal-dialog" aria-label="關閉">×</button></div><input type="hidden" id="goal-id"><label class="field"><span>目標名稱</span><input id="goal-title" maxlength="80" required placeholder="例如：規律伸展"></label><div class="form-row"><label class="field"><span>類別</span><select id="goal-category"><option>Training</option><option>Nutrition</option><option>Sleep</option><option>Recovery</option><option>Body</option><option>Habit</option><option>Other</option></select></label><label class="field"><span>類型</span><select id="goal-kind"><option value="daily">每日目標</option><option value="count">每週累計</option><option value="habit">每週習慣</option></select></label></div><div class="form-row"><label class="field"><span id="goal-target-label">每日目標</span><input id="goal-target" type="number" min="0.01" step="any" placeholder="留空表示未設定"></label><label class="field"><span>單位</span><input id="goal-unit" maxlength="24" placeholder="例如：分鐘／天數"></label></div><label class="field"><span>目標日期（選填）</span><input id="goal-target-date" type="date"></label><label class="field"><span>備註（選填）</span><textarea id="goal-note" rows="3" maxlength="240" placeholder="留給自己的提醒"></textarea></label><p class="form-hint">目標數值由你自行設定；未設定或非正數時不計算進度。可依個人目標與數週趨勢調整；此示範不會推算健康目標。</p><div class="dialog-actions"><button class="button button-quiet" type="button" data-close="goal-dialog">取消</button><button class="button button-primary" type="submit">儲存目標</button></div></form></dialog>
+
+  <dialog class="app-dialog" id="briefing-dialog"><form id="briefing-form" method="dialog"><div class="dialog-head"><div><div class="section-kicker">DAILY BRIEFING</div><h2>編輯今日簡報</h2></div><button class="icon-button dialog-close" type="button" data-close="briefing-dialog" aria-label="關閉">×</button></div><label class="field"><span>今日建議（每行一點）</span><textarea id="briefing-recommendation" rows="4" placeholder="寫下你想記住的提醒"></textarea></label><label class="field"><span>恢復備註</span><textarea id="briefing-recovery" rows="2" placeholder="選填；僅記錄你自行提供的內容"></textarea></label><div class="form-row"><label class="field"><span>睡眠在床（小時，選填）</span><input id="briefing-sleep-in-bed" type="number" min="0" step="any"></label><label class="field"><span>睡眠時間（分鐘，選填）</span><input id="briefing-sleep-asleep" type="number" min="0" step="1"></label></div><div class="form-row"><label class="field"><span>睡眠品質（選填）</span><input id="briefing-sleep-quality" placeholder="由你自行填寫"></label><label class="field"><span>靜息心率（選填）</span><input id="briefing-resting-hr" type="number" min="0" step="any"></label></div><div class="form-row"><label class="field"><span>HRV（選填）</span><input id="briefing-hrv" type="number" min="0" step="any"></label><label class="field"><span>HRV 趨勢</span><input id="briefing-hrv-trend" placeholder="選填"></label></div><div class="form-row"><label class="field"><span>天氣狀況（選填）</span><input id="briefing-weather" placeholder="例如：多雲"></label><label class="field"><span>適合戶外活動？</span><select id="briefing-suitable"><option value="">未設定</option><option value="true">適合</option><option value="false">不適合</option></select></label></div><div class="form-row"><label class="field"><span>最低溫（°C）</span><input id="briefing-weather-low" type="number" step="any"></label><label class="field"><span>最高溫（°C）</span><input id="briefing-weather-high" type="number" step="any"></label></div><div class="form-row"><label class="field"><span>降雨機率（%）</span><input id="briefing-rain-chance" type="number" min="0" max="100" step="any"></label><label class="field"><span>天氣備註</span><input id="briefing-weather-note" placeholder="選填"></label></div><label class="field" id="indoor-alt-wrap" hidden><span>室內替代安排（不適合時顯示）</span><input id="briefing-indoor" placeholder="選填"></label><p class="form-hint">簡報只呈現你填入的資訊，不會自行產生健康建議。</p><div class="dialog-actions"><button class="button button-quiet" type="button" data-close="briefing-dialog">取消</button><button class="button button-primary" type="submit">儲存簡報</button></div></form></dialog>
+
+  <dialog class="app-dialog app-dialog-wide" id="summary-dialog"><form id="summary-form" method="dialog"><div class="dialog-head"><div><div class="section-kicker">PERSONAL SUMMARY</div><h2>一頁摘要</h2><p class="muted-note">自用整理範本，欄位保持空白起始。</p></div><button class="icon-button dialog-close" type="button" data-close="summary-dialog" aria-label="關閉">×</button></div><div class="summary-fields"><label class="field"><span>個人提供的歷史摘要</span><textarea id="summary-history" rows="4" placeholder="留白或自行填寫"></textarea></label><label class="field"><span>年度比較</span><textarea id="summary-comparison" rows="3" placeholder="留白或自行填寫"></textarea></label><label class="field"><span>想詢問醫療人員的問題</span><textarea id="summary-questions" rows="3" placeholder="留白或自行填寫"></textarea></label><label class="field"><span>備註</span><textarea id="summary-notes" rows="3" placeholder="留白或自行填寫"></textarea></label></div><div class="dialog-actions"><button class="button button-quiet" type="button" data-close="summary-dialog">關閉</button><button class="button button-primary" type="submit">儲存摘要</button></div></form></dialog>
+
+  <dialog class="app-dialog" id="medical-dialog"><form id="medical-form" method="dialog"><div class="dialog-head"><div><div class="section-kicker">MEDICAL DISPLAY TEMPLATE</div><h2 id="medical-dialog-title">新增資訊</h2></div><button class="icon-button dialog-close" type="button" data-close="medical-dialog" aria-label="關閉">×</button></div><input type="hidden" id="medical-kind"><label class="field"><span>標題／項目</span><input id="medical-title" maxlength="100" placeholder="由你自行填寫"></label><div class="form-row"><label class="field"><span>日期（選填）</span><input id="medical-date" type="date"></label><label class="field" id="medical-status-wrap"><span>狀態</span><select id="medical-status"><option value="ongoing">持續追蹤</option><option value="resolved">已處理</option><option value="asked-awaiting-follow-up">已詢問，待追蹤</option></select></label></div><div class="form-row" id="medical-checkup-fields" hidden><label class="field"><span>完成狀態</span><select id="medical-completion"><option value="pending">尚未完成</option><option value="complete">已完成</option></select></label><label class="field"><span>下次追蹤日期（選填）</span><input id="medical-followup" type="date"></label></div><div id="medical-metric-fields" hidden><div class="form-row"><label class="field"><span>指標名稱（選填）</span><input id="medical-metric-name" placeholder="由你自行填寫"></label><label class="field"><span>數值（選填）</span><input id="medical-metric-value" placeholder="由你自行填寫"></label></div><div class="form-row"><label class="field"><span>單位</span><input id="medical-metric-unit" placeholder="由你自行填寫"></label><label class="field"><span>參考範圍（由原始資料提供）</span><input id="medical-metric-range" placeholder="選填；不提供示例範圍"></label></div></div><label class="field"><span>內容／備註</span><textarea id="medical-notes" rows="4" placeholder="空白起始；不會自動解讀"></textarea></label><div class="dialog-actions"><button class="button button-quiet" type="button" data-close="medical-dialog">取消</button><button class="button button-primary" type="submit">儲存欄位</button></div></form></dialog>
+
+  <dialog class="app-dialog" id="privacy-dialog"><div class="dialog-head"><div><div class="section-kicker">YOUR DATA, YOUR DEVICE</div><h2>資料與隱私</h2></div><button class="icon-button dialog-close" type="button" data-close="privacy-dialog" aria-label="關閉">×</button></div><div class="privacy-copy"><div class="privacy-highlight"><span class="privacy-lock large">⌑</span><div><strong>單人本機模式</strong><p>目標、簽到和摘要只存於目前瀏覽器的 localStorage，不會送到伺服器、不需登入，也不會同步到其他裝置。</p></div></div><p>共用這個瀏覽器設定檔的人可能看得到資料。清除瀏覽資料也可能移除記錄。請勿把示範當成醫療紀錄備份；這個頁面不提供診斷或治療建議。</p><div class="privacy-actions"><button class="button button-outline" id="export-data">下載本機資料 JSON</button><button class="button button-danger" id="clear-all-data">清除所有本機資料</button></div></div></dialog>
+
+  <dialog class="app-dialog" id="training-goal-dialog"><form id="training-goal-form" method="dialog"><div class="dialog-head"><div><div class="section-kicker">WEEKLY EXAMPLE TARGETS</div><h2>調整每週示範目標</h2></div><button class="icon-button dialog-close" type="button" data-close="training-goal-dialog" aria-label="關閉">×</button></div><label class="field"><span>力量訓練（次／週）</span><input id="strength-target" type="number" min="1" step="1"></label><label class="field"><span>Zone 2（次／週）</span><input id="zone2-target" type="number" min="1" step="1"></label><p class="form-hint">範例值不是建議，請依自己的安排調整。</p><div class="dialog-actions"><button class="button button-quiet" type="button" data-close="training-goal-dialog">取消</button><button class="button button-primary" type="submit">儲存目標</button></div></form></dialog>
+</body>
+</html>
