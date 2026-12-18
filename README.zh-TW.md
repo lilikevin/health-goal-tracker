@@ -1,12 +1,12 @@
 # 健康目標追蹤技能
 
-這是一項可重複使用的技能，用於建立個人健康目標追蹤工具，包含「Today」、「Training」、「Medical」與「Emotion Practice」四個分頁。內容保留通用資訊架構與互動模式，並讓每位使用者的資料彼此獨立。
+這是一項可重複使用的技能，用於建立個人健康目標追蹤工具，包含「Today」、「Training」、「Medical」、「Diet」與「Emotion Practice」分頁。內容保留通用資訊架構與互動模式，並讓每位使用者的資料彼此獨立。
 
 ## 內容
 
 - [`SKILL.md`](SKILL.md)：建置流程、分頁需求、呈現模式、方法說明與安全指引。
 - [`references/schema.md`](references/schema.md)：目標、簽到、每日簡報及醫療資訊範本的資料結構。
-- [`references/actions.md`](references/actions.md)：七項核心操作的行為規格。
+- [`references/actions.md`](references/actions.md)：核心操作的行為規格。
 - [`README.md`](README.md)：English README。
 - [`demo/`](demo/)：繁體中文互動示範網頁原始檔。
 
@@ -22,7 +22,7 @@
 
 ## 設計概要
 
-「Today」分頁依序呈現每日簡報、今日儀表板、昨日回顧、快速簽到、目標清單，以及最新 12 筆簽到。「Training」提供每週活動檢視與可調整的四次訓練安排。「Medical」提供由使用者管理的資訊範本。「Emotion Practice」結合虛構情境練習與非暴力溝通學習卡。
+「Today」分頁依序呈現每日簡報、今日儀表板、昨日回顧、快速簽到、目標清單，以及最新 12 筆簽到。「Training」提供每週活動檢視、可替換器械與可調整組數／動作的四次訓練安排；「Medical」分為門診發現與治療、體檢發現、長期跟進；「Diet」按日期彙整餐飲與營養目標，餐飲變更同步熱量與蛋白質簽到。「Medical」提供由使用者管理的資訊範本。「Emotion Practice」結合虛構情境練習與非暴力溝通學習卡。
 
 ## 互動示範網頁
 

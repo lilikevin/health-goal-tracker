@@ -37,3 +37,19 @@ Accept a local `date` and any subset of the 16 optional briefing fields. Upsert 
 ## Shared behavior
 
 The default deployment is single-user and local-only, with one profile and no remote sync. If multi-user or remote storage is enabled, authorize every operation from the authenticated server-side identity and scope every read, insert, update, and delete to that owner. Never trust a client-supplied owner identifier or expose another user's records. Keep date interpretation consistent across the API, database, and UI. Make repeated calls safe where practical, and return actionable validation errors without including sensitive values in logs.
+
+
+## Training plan operations
+
+- `substituteMovementEquipment`: validate that the alternative has the same target muscle group and movement pattern; preserve planned sets, reps, and rest. Allow restoring the original equipment. Do not modify completed sets.
+- `adjustMovementSets`: add incomplete sets, or remove a specified number of incomplete sets only; reject removal that would affect completed sets.
+- `addMovement`: add a selected movement with its plan prescription.
+- `removeMovement`: first present a confirmation step, then confirm removal; reject if any set is completed.
+
+## Meal and nutrition operations
+
+- `getMealsByDate`: return that date's meal details, derived totals, and target comparison, clearly identifying estimates.
+- `saveMeal` and `removeMeal`: after every successful mutation, recompute daily protein and calorie totals and upsert the corresponding check-ins for that date in the same transaction (or equivalent atomic workflow). Removing the last meal must synchronize totals to zero or the product's explicit empty-day state consistently; never retain stale totals.
+- `estimateNutrition`: prioritize serving-based estimates; if weight in grams is used, multiply grams by source nutrient density. Preserve source attribution. For sodium, retain a range and aggregate using each estimate's midpoint. Missing source data remains unavailable rather than invented.
+
+All operations must preserve user ownership and local-date interpretation from the shared behavior above.

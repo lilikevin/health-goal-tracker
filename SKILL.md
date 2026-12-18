@@ -10,7 +10,7 @@ Build an adaptable health-goal tracker using the product structure below. Treat 
 ## Start with the user's context
 
 1. Use single-user, local-only storage as the default: one profile, no account, no remote sync. State this boundary in the app. If the user asks for multiple users or remote storage, implement the isolation requirements in [`references/schema.md`](references/schema.md) and [`references/actions.md`](references/actions.md).
-2. Preserve the four primary tabs in this order: **Today**, **Training**, **Medical**, **Emotion Practice**.
+2. Preserve the primary tabs **Today**, **Training**, **Medical**, **Emotion Practice**, and add a **Diet** tab for date-based meal review and nutrition check-ins.
 3. Use the schemas and operations in [`references/schema.md`](references/schema.md) and [`references/actions.md`](references/actions.md).
 4. Store dates as calendar dates and interpret week boundaries as Monday. For the reference design, use `Asia/Hong_Kong` as the default timezone, while making it configurable for the user's own locale.
 5. Ask for only the information needed to build the application. Do not require health details to create a functional template.
@@ -41,13 +41,17 @@ Provide a static four-session plan in this order:
 3. Pull: back and biceps.
 4. Full-body weak points: upper chest, lats, and shoulders.
 
-Each session has three must-do compound movements planned for roughly 30 minutes, followed by four optional movements planned for roughly 30 minutes. Let users substitute generic movements or equipment alternatives. Label the compounds as the highest-value work and encourage finishing them before leaving. Optional work is only for available time. Describe progressive loading as adding weight every one to two weeks when appropriate, with safe form. Remind users to breathe continuously and not hold their breath. Do not prescribe a plan as medical advice.
+Each session has three must-do compound movements planned for roughly 30 minutes, followed by four optional movements planned for roughly 30 minutes. Let users substitute generic movements or equivalent equipment targeting the same muscle group and movement pattern when equipment is occupied; preserve sets, reps, and rest, permit switching back, and never rewrite completed sets. Provide stepper controls to add/remove sets (remove only incomplete sets), a movement picker to add movements, and a two-step removal confirmation; prevent removing a movement with completed sets. Label the compounds as the highest-value work and encourage finishing them before leaving. Optional work is only for available time. Describe progressive loading as adding weight every one to two weeks when appropriate, with safe form. Remind users to breathe continuously and not hold their breath. Do not prescribe a plan as medical advice.
 
 ## Build the Medical tab
 
 Use a display-only pattern with a checkup banner, completion status, and next-follow-up field. Include a one-page summary dialog with sections for history, year-to-year comparison, questions for a clinician, and notes. Add a newest-first expandable condition timeline, checkup cards, a comparison card, findings with status chips, and a clinician-question list.
 
-Use empty templates and user-entered fields only. Do not invent a condition history, test result, measurement, clinician, appointment, finding, or question. Clearly state: **“This tab is for information display only, not diagnosis.”** Keep ranges, if shown in setup guidance, explicitly labelled as synthetic examples rather than defaults.
+Organize medical information into three parts: outpatient findings and treatment, checkup findings, and long-term follow-up. Use only generic placeholders in examples. Use empty templates and user-entered fields only. Do not invent a condition history, test result, measurement, clinician, appointment, finding, or question. Clearly state: **“This tab is for information display only, not diagnosis.”** Keep ranges, if shown in setup guidance, explicitly labelled as synthetic examples rather than defaults.
+
+## Build the Diet tab
+
+Allow viewing meal details by selected calendar date, with totals compared against user-defined targets. Adding, editing, or removing a meal must recalculate and synchronize protein and calorie check-ins for that date. Estimate nutrition with a serving-first method: prefer the stated serving quantity; when weight in grams is known, calculate grams × nutrient density from a named/source-attributed reference. Represent sodium estimates as a range and use its midpoint for totals. Clearly distinguish estimates from measured values; do not use personal or preset targets.
 
 ## Build Emotion Practice
 
