@@ -1,33 +1,36 @@
 # Health Goal Tracker skill
 
-A reusable skill for building a personal health-goal tracker with four tabs: Today, Training, Medical, and Emotion Practice. It captures the generic information architecture and interaction patterns while keeping every user's records independent.
+A reusable product-design skill for planning or building a personal health-goal tracker. It covers five tabs—Today, Training, Medical, Diet, and Emotion Practice—and includes logical data schemas, action behavior, privacy guidance, and a Traditional Chinese interactive demo.
 
-## Contents
+## Repository contents
 
-- [`SKILL.md`](SKILL.md): build workflow, tab requirements, display patterns, methodology, and safety guidance.
-- [`references/schema.md`](references/schema.md): goal, check-in, briefing, and medical display-template schemas.
-- [`references/actions.md`](references/actions.md): behavior for the eight core operations.
+- [`SKILL.md`](SKILL.md): build workflow, tab requirements, health-data safeguards, and acceptance checks.
+- [`references/schema.md`](references/schema.md): logical schemas for goals, check-ins, briefings, training, meals, and medical display records.
+- [`references/actions.md`](references/actions.md): read/write behavior for tracker records, training-plan changes, and nutrition logging.
+- [`references/sleep-methodology.md`](references/sleep-methodology.md): source handling and recovery methodology for optional sleep-data integrations.
 - [`README.zh-TW.md`](README.zh-TW.md): Traditional Chinese introduction.
-- [`demo/`](demo/): a self-contained Traditional Chinese interactive web demo.
+- [`demo/`](demo/): a self-contained Traditional Chinese browser demo.
 
 ## Use the skill
 
-Give the skill file to your coding agent, then describe the platform, storage choice, and features you want. The skill starts from blank records; supply only data you choose to enter into your own application. Set targets and units for yourself rather than treating illustrative values as recommendations.
+Provide `SKILL.md` and the relevant references to your coding agent, along with the platform, storage choice, and requested scope. The skill starts from blank records and generic fields; do not require health details to create a functional template. Users define their own targets. Illustrative values are not health recommendations.
 
-## Privacy and health information
+## Product design
 
-This repository contains generic product design only. It does not include a live application's source or database, personal identifiers, or real health records. Medical fields are templates for user-entered information. The Medical tab is for information display only, not diagnosis.
+- **Today:** daily briefing, progress dashboard, previous-day recap, quick check-in, goals, and recent records.
+- **Training:** weekly activity view and a four-session plan. Equipment substitutions must preserve the target muscle group and movement pattern; plan prescriptions and completed sets are protected according to the schema. Set changes affect incomplete sets only, and movement add/remove follows selection and confirmation rules.
+- **Medical:** display-only information grouped into outpatient findings and treatment, checkup findings, and long-term follow-up. Use generic placeholders; do not diagnose or recommend treatment.
+- **Diet:** date-based meal details and nutrition totals compared with user-defined targets. Meal changes synchronize protein and calorie check-ins. Estimates retain source attribution, prioritize serving quantities, use grams × source density when applicable, and show sodium as a range with its midpoint used in totals.
+- **Emotion Practice:** neutral fictional practice prompts and Nonviolent Communication learning cards.
 
-Keep health records private, minimize collection, and do not commit user data, exports, screenshots, or credentials to a public repository. Read [`references/schema.md`](references/schema.md) before adapting data storage and [`references/actions.md`](references/actions.md) before implementing writes.
+## Demo status
 
-## Design outline
+The `demo/` folder contains a standalone Traditional Chinese browser demo. User-entered data stays in browser local storage; loaded examples are synthetic. **The demo has not yet implemented the newly specified Diet tab, editable training-plan workflows, or the complete three-group Medical organization.** These are currently product-design requirements in the skill and references, not features of the demo. Open `demo/index.html` in a browser or serve the folder with a static HTTP server.
 
-The Today tab places the daily briefing, current dashboard, prior-day recap, quick check-in, goals, and latest 12 check-ins in that order. Training provides weekly activity views and an editable four-session plan. Medical provides user-owned display templates. Emotion Practice combines fictional practice prompts with Nonviolent Communication learning cards.
+## Privacy and health safety
 
-## Interactive demo
-
-The [`demo/`](demo/) folder contains the standalone HTML, CSS, and JavaScript for a Traditional Chinese example. Open `demo/index.html` in a browser or serve the folder with a static HTTP server. Its sample data is synthetic, and user-entered records stay in browser local storage.
+Keep this public repository limited to generic design material. Never commit health records, personal identifiers, exports, screenshots, or credentials. The default storage mode is single-user and local-only; local storage does not isolate data from other people using the same device profile. Medical content is for information display only, not diagnosis, treatment, or a substitute for qualified care.
 
 ## License
 
-This repository is licensed under the MIT License. See [`LICENSE`](LICENSE) for the full license text.
+MIT License. See [`LICENSE`](LICENSE).
