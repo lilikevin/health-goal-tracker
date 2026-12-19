@@ -41,7 +41,9 @@ The default deployment is single-user and local-only, with one profile and no re
 
 ## Training plan operations
 
-- `substituteMovementEquipment`: validate that the alternative has the same target muscle group and movement pattern; preserve planned sets, reps, and rest. Allow restoring the original equipment. Do not modify completed sets.
+- `saveEquipmentItem` / `updateEquipmentItem` / `deleteEquipmentItem`: create and maintain the current user’s inventory entry with user-entered Chinese and/or English name, optional aliases/notes, and optional image attachment. Validate ownership; do not seed a fixed equipment list. On deletion, handle references without altering completed workout history.
+- `searchEquipment`: search only the current user’s inventory by their entered names/aliases in Chinese and English; return their optional image reference when available.
+- `substituteMovementEquipment`: alternatives must be present in the current user’s inventory and match the target muscle group and movement pattern; preserve planned sets, reps, and rest. Allow restoring the original equipment. Do not modify completed sets.
 - `adjustMovementSets`: add incomplete sets, or remove a specified number of incomplete sets only; reject removal that would affect completed sets.
 - `addMovement`: add a selected movement with its plan prescription.
 - `removeMovement`: first present a confirmation step, then confirm removal; reject if any set is completed.
@@ -59,12 +61,11 @@ All operations must preserve user ownership and local-date interpretation from t
 
 - `saveTrainingSchedule`: create/update the user's configurable weekly session count, ordered session labels, movements, and per-set prescriptions (sets, reps, rest, optional target load). Validate coherent non-negative/rest and positive set/repetition values. Preserve history when a plan revision changes.
 - `setWeaknessPreferences`: save/remove user-defined target muscle groups or movements and priorities. Do not infer these values.
-- `proposeScheduleWithAI`: use only user-provided time/availability, equipment, goals, weakness preferences, and progress. Return a reviewable full diff and rationale in pending state. Never apply changes in this operation.
+- `proposeScheduleWithAI`: use only user-provided time/availability, the current user’s equipment inventory, goals, weakness preferences, and progress. Never assume the availability of any unlisted equipment or a particular gym branch/model. Return a reviewable full diff and rationale in pending state; if available equipment is insufficient, disclose this and offer suitable inventory-matched or no-equipment alternatives where appropriate. Never apply changes in this operation.
 - `confirmScheduleProposal` / `rejectScheduleProposal`: require an explicit user decision; only confirmation applies the reviewed proposal as a new schedule revision. Reject stale proposals if the active schedule changed after generation and request a fresh proposal rather than silently merging.
 - `logWorkoutSet`: append or update an explicitly selected workout instance's set record with actual weight, reps, status, and timestamp. Keep completed records immutable to unrelated plan edits.
 - `backfillWorkout`: create a workout instance for a user-selected past date and allow recording its sets; clearly distinguish entry date from workout date. Never prefill invented measurements.
 - `getTrainingHistory`: return only the user's saved sessions/sets for requested filters and derived comparisons; missing logs remain missing, not zero.
 - `startRestTimer`, `updateRestDuration`, `pauseRestTimer`, `stopRestTimer`, `startWorkoutTimer`, `pauseWorkoutTimer`, `stopWorkoutTimer`: rest countdown can start on set completion using configured rest seconds; allow adjustment. Total workout elapsed timer is independent. Timer actions must not imply a set was completed.
-- `searchEquipment`: support English names and English synonyms in the catalog and return both language labels plus the generic matching equipment illustration.
 
 All operations follow the existing storage and ownership rules. Do not put user-specific workout records in public fixtures or logs.

@@ -1,12 +1,6 @@
 const STORAGE_KEY = 'goalday-demo-v1';
 const DAY_LABELS = ['一', '二', '三', '四', '五', '六', '日'];
 const TRAINING_TARGETS_DEFAULT = { strength: 4, zone2: 2 };
-const TRAINING_PLAN = [
-  { name: 'Push', focus: '胸 · 肩 · 三頭肌', must: ['機械胸推（或伏地挺身）', '上斜啞鈴推舉', '肩推（選穩定器材）'], optional: ['側平舉', '胸飛鳥', '三頭下壓', '過頭三頭伸展'] },
-  { name: 'Legs', focus: '股四頭肌 · 臀肌 · 腿後肌', must: ['深蹲（或腿推）', '羅馬尼亞硬舉', '分腿蹲'], optional: ['腿屈伸', '腿後勾', '臀推', '小腿提踵'] },
-  { name: 'Pull', focus: '背 · 二頭肌', must: ['下拉（或輔助引體）', '胸托划船', '單臂划船'], optional: ['面拉', '反向飛鳥', '二頭彎舉', '槌式彎舉'] },
-  { name: 'Full body', focus: '弱項加強：上胸 · 背闊肌 · 肩', must: ['上斜推舉', '垂直下拉', '肩推'], optional: ['上胸飛鳥', '直臂下拉', '側平舉', '後三角飛鳥'] }
-];
 const PRACTICES = [
   { title: '先停一拍', situation: '虛構情境：你收到一則語氣簡短的訊息，立刻覺得被否定。', practice: '先把手機放下，慢慢吐氣，辨認身體的感覺，再決定要不要回覆。', script: '「我現在有點緊繃，想先整理一下，再回應。」' },
   { title: '改變計畫', situation: '虛構情境：朋友臨時改了碰面時間。', practice: '注意失望或焦躁是否出現；找出你在乎的是準時、陪伴，還是可預期性。', script: '「我原本期待按原定時間見面，可以一起確認新的安排嗎？」' },
@@ -33,7 +27,7 @@ let toastTimer;
 let state = loadState();
 
 function blankState() {
-  return { goals: [], checkins: [], briefings: {}, training: [], trainingTargets: { ...TRAINING_TARGETS_DEFAULT }, medical: { checkups: [], timeline: [], findings: [], summary: { history: '', comparison: '', questions: '', notes: '' } }, demoLoaded: false };
+  return { goals: [], checkins: [], briefings: {}, training: [], equipmentInventory: [], trainingTargets: { ...TRAINING_TARGETS_DEFAULT }, medical: { checkups: [], timeline: [], findings: [], summary: { history: '', comparison: '', questions: '', notes: '' } }, demoLoaded: false };
 }
 function loadState() {
   try {
@@ -105,7 +99,7 @@ function renderAll() {
   $('#yesterday-label').textContent = dateFormat(addDays(todayKey(), -1), { month: 'long', day: 'numeric' });
   $('#demo-notice').hidden = !state.demoLoaded;
   $('#today-nav-count').textContent = String(activeGoals().length);
-  renderBriefing(); renderDashboard(); renderRecap(); renderQuickLog(); renderGoals(); renderRecent(); renderTraining(); renderMedical(); renderPractices();
+  renderBriefing(); renderDashboard(); renderRecap(); renderQuickLog(); renderGoals(); renderRecent(); renderTraining(); renderEquipmentInventory(); renderMedical(); renderPractices();
 }
 function renderBriefing() {
   const briefing = state.briefings[todayKey()];
@@ -187,7 +181,29 @@ function renderTraining() {
     const width = Math.min(100, target > 0 ? count / target * 100 : 0);
     return `<article class="training-stat"><div class="training-stat-head"><strong>${title}</strong><span>合成目標範例 ${target} 次／週</span></div><div class="training-stat-count">${count}<small> / ${target} 次</small></div><div class="training-bar"><span style="width:${width}%"></span></div><div class="week-dots">${week.map((date, index) => { const done = state.training.some(row => row.type === type && row.date === date); return `<span class="week-dot-day">${DAY_LABELS[index]}<i class="week-dot ${done ? 'done' : ''} ${date === todayKey() ? 'today' : ''}" title="${dateFormat(date)}${done ? ' · 已記錄' : ''}"></i></span>`; }).join('')}</div></article>`;
   }).join('');
-  $('#training-plan').innerHTML = TRAINING_PLAN.map((session, index) => `<article class="session-card"><div class="session-top"><div><span class="session-number">SESSION 0${index + 1}</span><h3>${session.name}</h3><p class="session-focus">${session.focus}</p></div><span class="session-time">約 30 + 30 分鐘</span></div><div class="movement-label">先完成 · 主要複合動作</div><ol class="movement-list">${session.must.map(movement => `<li>${movement}</li>`).join('')}</ol><div class="movement-label">選做 · 時間允許再加</div><ol class="movement-list">${session.optional.map(movement => `<li>${movement}</li>`).join('')}</ol></article>`).join('');
+  $('#training-plan').innerHTML = '<div class="training-guidance"><p><strong>訓練安排由你定義。</strong>先新增自己的可用器械，再依你的時間、目標與弱項規劃。AI 設計要求：只使用你的器械庫，並提供達成相同訓練目的的替代選項；本示範不預載固定課表或器械清單。</p></div>';
+}
+function renderEquipmentInventory() {
+  const items = state.equipmentInventory || [];
+  const container = $('#equipment-inventory-list');
+  if (!container) return;
+  container.innerHTML = items.length ? items.map(item => `<article class="equipment-item">${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.name_zh || item.name_en || '自訂器械')}" class="equipment-thumb">` : '<div class="equipment-thumb equipment-placeholder" aria-hidden="true">＋</div>'}<div class="equipment-item-copy"><strong>${escapeHtml(item.name_zh || item.name_en || '未命名器械')}</strong><small>${escapeHtml(item.name_en || item.name_zh || '')}</small></div><button class="text-button" type="button" data-delete-equipment="${escapeHtml(item.id)}" aria-label="刪除器械">刪除</button></article>`).join('') : '<p class="form-hint">你的器械庫目前是空的。新增你實際可用的器械；名稱可填中文、英文或兩者，圖片為選填。</p>';
+}
+async function saveEquipment(event) {
+  event.preventDefault();
+  const nameZh = $('#equipment-name-zh').value.trim();
+  const nameEn = $('#equipment-name-en').value.trim();
+  if (!nameZh && !nameEn) return showToast('請至少輸入中文或英文名稱。');
+  let image = '';
+  const file = $('#equipment-image').files[0];
+  if (file) {
+    if (!file.type.startsWith('image/')) return showToast('請選擇圖片檔案。');
+    if (file.size > 500 * 1024) return showToast('圖片請小於 500 KB，以符合瀏覽器本機儲存空間限制。');
+    image = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+  }
+  state.equipmentInventory = state.equipmentInventory || [];
+  state.equipmentInventory.push({ id: id(), name_zh: nameZh, name_en: nameEn, image: image || null, created_at: new Date().toISOString() });
+  persist(); $('#equipment-form').reset(); renderEquipmentInventory(); showToast('已加入你的器械庫（只儲存在此瀏覽器）。');
 }
 function renderMedical() {
   const m = state.medical;
@@ -354,6 +370,7 @@ document.addEventListener('click', event => {
   const delCheckin = event.target.closest('[data-delete-checkin]'); if (delCheckin) { if (window.confirm('只刪除這一筆簽到？')) deleteCheckin(delCheckin.dataset.deleteCheckin, delCheckin.dataset.checkinDate); return; }
   const addMedical = event.target.closest('[data-medical-add]'); if (addMedical) return openMedical(addMedical.dataset.medicalAdd);
   const training = event.target.closest('[data-training-log]'); if (training) return addTrainingLog(training.dataset.trainingLog);
+  const deleteEquipment = event.target.closest('[data-delete-equipment]'); if (deleteEquipment) { state.equipmentInventory = (state.equipmentInventory || []).filter(item => item.id !== deleteEquipment.dataset.deleteEquipment); persist(); renderEquipmentInventory(); showToast('器械已從你的器械庫移除。'); return; }
   if (event.target.closest('#load-demo')) return loadSyntheticDemo();
   if (event.target.closest('#clear-demo-inline')) return clearSyntheticDemo();
   if (event.target.closest('#edit-briefing')) return openBriefingDialog();
@@ -364,6 +381,7 @@ document.addEventListener('click', event => {
   if (event.target.closest('#adjust-training-goals')) { $('#strength-target').value = state.trainingTargets.strength; $('#zone2-target').value = state.trainingTargets.zone2; return openDialog('training-goal-dialog'); }
 });
 $('#goal-form').addEventListener('submit', saveGoal);
+$('#equipment-form')?.addEventListener('submit', saveEquipment);
 $('#goal-kind').addEventListener('change', updateGoalTargetLabel);
 $('#quick-log-form').addEventListener('submit', event => { event.preventDefault(); const goalId = $('#checkin-goal').value; const raw = $('#checkin-value').value.trim(); const value = raw === '' ? NaN : Number(raw); if (!goalId) return showToast('請先選擇目標。'); if (!Number.isFinite(value) || value < 0) return showToast('請輸入 0 或正數；0 會保留為一筆記錄。'); logCheckin(goalId, todayKey(), value); $('#checkin-value').value = ''; });
 $('#checkin-goal').addEventListener('change', renderQuickLog);
