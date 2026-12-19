@@ -25,14 +25,13 @@ Render briefing recommendations as separate bullets. Show recovery tiles only fo
 
 Show weekly strength-session and Zone 2 progress with one marker per weekday from Monday through Sunday. Never populate measured progress without user-supplied data.
 
-Provide a four-session plan in this order:
+Let users define a fully customizable weekly schedule: number of sessions, order and labels (for example Push/Legs/Pull/Full Body), movements per session, and per-movement sets, reps, and rest. Do not impose a fixed split or number of sessions. Users define target weak muscle groups and/or movements, optionally with priority and rationale. Schedule generation should place those priorities early or add appropriate focused work (including a full-body weak-point session when suitable), while respecting user constraints and avoiding arbitrary volume increases.
 
-1. Push: chest, shoulders, and triceps.
-2. Legs: quadriceps, glutes, and hamstrings.
-3. Pull: back and biceps.
-4. Full-body weak points: upper chest, lats, and shoulders.
+Offer an optional conversational AI planning workflow. With user-provided availability/time, equipment, goals, weak points, and progress, the AI may draft or propose adjustments; show the complete proposed changes and rationale, and apply no schedule change until the user explicitly confirms. Do not infer missing preferences or present generated programming as medical advice.
 
-Plan three priority compound movements followed by four optional movements per session. Users may substitute equipment only with an alternative serving the same muscle group and movement pattern. Preserve planned sets, reps, and rest; allow reverting to the original equipment; never rewrite completed sets. Use set steppers to add sets or remove incomplete sets only. Add movements through a picker. Remove movements with a two-step confirmation, and disallow removal if any set is completed. Make clear that optional work depends on available time. Describe progressive loading cautiously, with stable form, continuous breathing, and no breath-holding. Do not present a plan as medical advice.
+Maintain an equipment catalog with the common English and Chinese names, a searchable English name/synonym index, and a generic representative illustration matching the equipment type/model for comparison with machine labels. Use catalog/stock-style illustrations, never request or require user photos. Alternatives must match the target muscle group and movement pattern. Preserve planned sets, reps, and rest when substituting equipment and allow reverting to the original. Use set steppers to add sets or remove incomplete sets only; add movements through a picker; require two-step confirmation to remove a movement and disallow removal if any set is completed.
+
+For each workout, record each set's planned and actual weight and reps, completion status, and completion time; preserve dated history and support backfilling a past session and reviewing progress. Do not silently overwrite completed records. Completing a set may automatically start a rest countdown using that set's configured rest; allow editing rest seconds and pausing/stopping the timer. Also provide a separate total-session elapsed timer. Describe progressive loading cautiously, with stable form, continuous breathing, and no breath-holding.
 
 ## Medical
 
@@ -56,4 +55,4 @@ Keep personal data in the user-chosen storage destination, minimize collection, 
 
 Medical content must not diagnose, prescribe treatment, or replace a clinician. For urgent symptoms, direct users to local emergency services or qualified care.
 
-Before delivery, verify the five-tab order and Today section order; run every progress acceptance case, including stored zero and explicit deletion; check goal deletion cascades to check-ins, Monday week starts, timezone behavior, blank states, the 12-record cap, and conditional briefing tiles. Test all requested Training and Diet invariants. For remote or multi-user storage, test read/write/update/delete isolation. Inspect generated files and fixtures for personal identifiers and real health values before publishing.
+Before delivery, verify the five-tab order and Today section order; run every progress acceptance case, including stored zero and explicit deletion; check goal deletion cascades to check-ins, Monday week starts, timezone behavior, blank states, the 12-record cap, and conditional briefing tiles. Test customizable schedule and weakness prioritization, explicit AI proposal confirmation, per-set history/backfill, rest and elapsed timers, bilingual equipment search/illustrations, and all Diet invariants. For remote or multi-user storage, test read/write/update/delete isolation. Inspect generated files and fixtures for personal identifiers and real health values before publishing.
