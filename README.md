@@ -1,6 +1,6 @@
 # Health Goal Tracker skill
 
-A reusable product-design skill for planning or building a personal health-goal tracker. It covers five tabs—Today, Training, Medical, Diet, and Emotion Practice—and includes customizable training schedules, weakness-aware planning, confirmed AI proposals, workout history, timers, a user-defined equipment inventory, logical data schemas, action behavior, privacy guidance, and a Traditional Chinese interactive demo.
+A reusable product-design skill for planning or building a personal health-goal tracker. It covers five tabs—Today, Training, Medical, Diet, and Emotion Practice—and includes product-design requirements for customizable training, confirmed AI proposals, workout history, timers, a user-defined equipment inventory, nutrition and medical templates, logical data schemas, action behavior, privacy guidance, and a Traditional Chinese interactive demo.
 
 ## Repository contents
 
@@ -29,7 +29,7 @@ The schedule is not restricted to a preset split or number of weekly sessions. S
 
 ## Demo status
 
-The `demo/` folder contains a standalone Traditional Chinese browser demo. User-entered data stays in browser local storage; loaded examples are synthetic. **The demo includes local equipment-inventory entry (bilingual names and optional images), but does not yet implement AI schedule generation, editable training-plan workflows, the Diet tab, or the complete three-group Medical organization.** These remain product-design requirements in the skill and references, not features of the demo. Open `demo/index.html` in a browser or serve the folder with a static HTTP server.
+The `demo/` folder contains a standalone Traditional Chinese browser demo. User-entered data stays in browser local storage; the initial state is blank and contains no sample health records. **The demo includes editable bilingual equipment rows with muscle groups, cues and image-URL previews; editable bilingual exercises with primary/secondary muscles, prepare/move/control cues, searchable muscle groups, and user-entered hypertrophy/strength/endurance prescription tables; removable workout-log rows; editable weekly tracking targets; and blank medical-entry templates. Today opens with four navigable summary tiles, a one-line training summary, yesterday comment and today outlook. It does not implement AI schedule generation, per-set workout history/timers or plan authoring, the Diet tab or supplement records, or the complete three-group Medical organization. It starts without preloaded records; older locally stored demo records are not silently deleted.** These remain product-design requirements in the skill and references, not features of the demo. Open `demo/index.html` in a browser or serve the folder with a static HTTP server.
 
 ## Privacy and health safety
 
