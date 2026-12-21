@@ -2,6 +2,10 @@
 
 A reusable product-design skill for planning or building a personal health-goal tracker. It covers five tabs—Today, Training, Medical, Diet, and Emotion Practice—and includes product-design requirements for customizable training, confirmed AI proposals, workout history, timers, a user-defined equipment inventory, nutrition and medical templates, logical data schemas, action behavior, privacy guidance, and a Traditional Chinese interactive demo.
 
+## Public demo
+
+The public GitHub Pages site is available at [https://lilikevin.github.io/health-goal-tracker/](https://lilikevin.github.io/health-goal-tracker/). It is a generic demo; do not enter sensitive health information into a public browser profile.
+
 ## Repository contents
 
 - [`SKILL.md`](SKILL.md): build workflow, tab requirements, health-data safeguards, and acceptance checks.
@@ -29,7 +33,17 @@ The schedule is not restricted to a preset split or number of weekly sessions. S
 
 ## Demo status
 
-The `demo/` folder contains a standalone Traditional Chinese browser demo. User-entered data stays in browser local storage; the initial state is blank and contains no sample health records. **The demo includes editable bilingual equipment rows with muscle groups, cues and image-URL previews; editable bilingual exercises with primary/secondary muscles, prepare/move/control cues, searchable muscle groups, and user-entered hypertrophy/strength/endurance prescription tables; removable workout-log rows; editable weekly tracking targets; and blank medical-entry templates. Today opens with four navigable summary tiles, a one-line training summary, yesterday comment and today outlook. It does not implement AI schedule generation, per-set workout history/timers or plan authoring, the Diet tab or supplement records, or the complete three-group Medical organization. It starts without preloaded records; older locally stored demo records are not silently deleted.** These remain product-design requirements in the skill and references, not features of the demo. Open `demo/index.html` in a browser or serve the folder with a static HTTP server.
+The `demo/` folder is a standalone Traditional Chinese browser demo. User-entered data stays in browser local storage; initial nutrition, supplements, plans, sessions and health records are empty, with no preloaded example health data. Today is limited to four navigable summary tiles, a one-line training summary, yesterday comment and today outlook. A separate Records tab contains check-ins, goals and check-in history. Diet supports user-defined nutrition field/target/unit rows and supplement add/edit/delete. Training supports the existing user-defined bilingual equipment and exercise libraries, prescriptions by hypertrophy/strength/endurance, plan assembly/removal/set addition, personal-equipment substitution labels, session per-set weight/reps entry, rest countdown controls and saved session history. Medical and Emotion Practice remain separate tabs. AI-generated plans, meal-by-meal nutrition logging, workout backfilling, elapsed-workout timer, and full substitution-to-plan movement exchange are not implemented; equipment substitution currently records a selectable label only. Existing browser-local data is not silently deleted. Open `demo/index.html` in a browser or serve the folder with a static HTTP server.
+
+| Area | Demo coverage | Notable limits |
+|---|---|---|
+| Today | Four summary tiles, brief training line, yesterday comment, outlook | No forms or detailed records on Today |
+| Diet | Generic nutrition targets; supplement CRUD | No meal diary or nutrition actuals |
+| Training | Plan assembly, per-set inputs, rest countdown, saved sessions/history | No elapsed timer/backfill; substitute label, not movement exchange |
+| Records | Goal/check-in forms and history | Separate from Today |
+| Medical / Emotion | Existing blank medical templates and practice cards | Medical display only |
+
+Lightweight smoke checks: `node --check demo/app.js`, `git diff --check`, and `node tests/smoke.js`.
 
 ## Privacy and health safety
 
